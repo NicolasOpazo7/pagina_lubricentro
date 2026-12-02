@@ -58,8 +58,9 @@ export function Hero() {
             </span>
           </a>
 
-          <div className="px-5 pb-10 pt-12 sm:px-8 sm:pb-14 sm:pt-12 lg:pl-[max(3rem,calc((100vw-84rem)/2+3rem))] lg:pr-8 lg:pb-16 lg:pt-36">
-            <h1 className="display text-[clamp(2.75rem,12.6vw,3.25rem)] text-white sm:text-[4.25rem] lg:text-[clamp(3.75rem,5.1vw,5.5rem)]">
+          {/* Contenedor de consulta: el titular se escala con el ancho real del panel, no de la ventana */}
+          <div className="px-5 pb-10 pt-12 [container-type:inline-size] sm:px-8 sm:pb-14 sm:pt-12 lg:pl-[max(3rem,calc((100vw-84rem)/2+3rem))] lg:pr-8 lg:pb-16 lg:pt-36">
+            <h1 className="display text-[clamp(2.75rem,12.6vw,3.25rem)] text-white sm:text-[min(4.25rem,16cqi)] lg:text-[clamp(3rem,16cqi,5.75rem)]">
               <span className="sr-only">Lubricentro Arto en San Clemente: </span>
               {LINES.map((l, i) => (
                 <span key={l.text} className="hero-line">
