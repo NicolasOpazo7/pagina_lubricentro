@@ -1,0 +1,295 @@
+@import 'tailwindcss';
+
+/*
+ * Lubricentro Arto — sistema visual
+ * Materiales tomados de la fachada real: revestimiento metálico acanalado azul marino,
+ * letrero rojo y líneas amarillas de seguridad pintadas en el piso.
+ * Una sola familia (Archivo, ejes de peso y ancho): condensada para titulares,
+ * normal para lectura y expandida para datos y señalética.
+ */
+@theme {
+  --font-sans: 'Archivo Variable', 'Arial Narrow', system-ui, sans-serif;
+
+  --color-navy-950: #060b15;
+  --color-navy-900: #0b1424;
+  --color-navy-800: #111d33;
+  --color-navy-700: #1b2a45;
+  --color-navy-600: #2a3b5a;
+  --color-arto: #e3242b;
+  --color-arto-dark: #b91c22;
+  --color-safety: #f5c518;
+  --color-steel: #93a0b4;
+  --color-concrete: #e9ebee;
+  --color-concrete-dark: #d5d9df;
+  --color-ink-soft: #3c4658;
+  --color-wa: #1fae55;
+
+  --radius-xs: 2px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xs px-5 text-[0.9375rem] font-semibold;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 120ms ease;
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-tap-highlight-color: transparent;
+    font-synthesis: none;
+  }
+  body {
+    @apply bg-navy-950 font-sans text-navy-900 antialiased;
+    font-stretch: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-arto;
+  }
+  ::selection {
+    background: var(--color-safety);
+    color: var(--color-navy-950);
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Titulares: Archivo condensado y pesado, como rotulación de letrero */
+  .display {
+    font-stretch: 70%;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 0.9;
+  }
+  /* Datos y señalética: Archivo expandido en mayúsculas pequeñas */
+  .label {
+    font-stretch: 120%;
+    font-weight: 600;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Revestimiento metálico acanalado de la fachada */
+  .ribbed {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.04) 0 1px,
+      transparent 1px 3px,
+      rgb(0 0 0 / 0.18) 3px 4px,
+      transparent 4px 18px
+    );
+  }
+
+  .floor-line-v {
+    background-image: repeating-linear-gradient(180deg, var(--color-safety) 0 18px, transparent 18px 28px);
+  }
+  /* Línea de seguridad pintada en el piso */
+  .floor-line {
+    background-image: repeating-linear-gradient(90deg, var(--color-safety) 0 22px, transparent 22px 34px);
+    height: 4px;
+  }
+
+  .btn-primary {
+    @apply btn bg-arto text-white hover:bg-arto-dark;
+  }
+  .btn-line-light {
+    @apply btn border border-white/35 text-white hover:border-white hover:bg-white hover:text-navy-950;
+  }
+  .btn-line-dark {
+    @apply btn border border-navy-900/25 text-navy-900 hover:border-navy-900 hover:bg-navy-900 hover:text-white;
+  }
+
+  /* Enlace de texto con flecha */
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 font-semibold underline decoration-1 underline-offset-4;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    transition: text-decoration-color 160ms ease;
+  }
+  .link-arrow:hover {
+    text-decoration-color: currentColor;
+  }
+  .link-arrow svg {
+    transition: transform 200ms var(--ease-out-expo);
+  }
+  .link-arrow:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* ---------- Movimiento ---------- */
+
+/* Aparición al entrar en pantalla: solo en bloques principales */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms var(--ease-out-expo),
+    transform 900ms var(--ease-out-expo);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Entrada del hero: la foto se descubre y el titular sube línea por línea */
+@keyframes photo-in {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes photo-in-mobile {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-photo {
+  animation: photo-in-mobile 1100ms var(--ease-out-expo) both;
+}
+@media (min-width: 1024px) {
+  .hero-photo {
+    animation-name: photo-in;
+  }
+}
+.hero-line {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-bottom: 0.04em;
+}
+.hero-line > span {
+  display: block;
+  animation: line-up 900ms var(--ease-out-expo) both;
+}
+.hero-fade {
+  animation: fade-up 800ms var(--ease-out-expo) both;
+}
+
+/* Parallax muy leve de la foto del hero, solo donde el navegador lo soporta */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 1024px) {
+    .hero-parallax {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    @keyframes hero-drift {
+      to {
+        transform: translateY(8%) scale(1.04);
+      }
+    }
+  }
+}
+
+/* La línea amarilla del recorrido se pinta al entrar en pantalla */
+.lane-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1400ms var(--ease-out-expo) 200ms;
+}
+.is-visible .lane-line {
+  transform: scaleX(1);
+}
+.lane-line-v {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1200ms var(--ease-out-expo) 200ms;
+}
+.is-visible .lane-line-v {
+  transform: scaleY(1);
+}
+
+/* Cambio del número en la etiqueta de próximo cambio */
+@keyframes tick {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tick {
+  animation: tick 380ms var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-photo,
+  .hero-line > span,
+  .hero-fade,
+  .hero-parallax,
+  .tick {
+    animation: none !important;
+  }
+  .lane-line,
+  .lane-line-v {
+    transform: none;
+    transition: none;
+  }
+}
