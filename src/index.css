@@ -221,22 +221,6 @@
   animation: fade-up 800ms var(--ease-out-expo) both;
 }
 
-/* Parallax muy leve de la foto del hero, solo donde el navegador lo soporta */
-@supports (animation-timeline: scroll()) {
-  @media (min-width: 1024px) {
-    .hero-parallax {
-      animation: hero-drift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-    @keyframes hero-drift {
-      to {
-        transform: translateY(8%) scale(1.04);
-      }
-    }
-  }
-}
-
 /* La línea amarilla del recorrido se pinta al entrar en pantalla */
 .lane-line {
   transform: scaleX(0);
@@ -283,7 +267,6 @@
   .hero-photo,
   .hero-line > span,
   .hero-fade,
-  .hero-parallax,
   .tick {
     animation: none !important;
   }

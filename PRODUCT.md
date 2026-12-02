@@ -19,4 +19,4 @@ Tienda de repuestos y lubricantes con su propia zona de servicio con elevadores:
 Datos verificados en `DIAGNOSTICO.md` y `src/data/site.ts` (dirección, teléfono, horario, calificación 4,3 con 91 opiniones, dos reseñas textuales). No hay fotos propias del local todavía: todas las imágenes son de stock y se rotulan "Imagen referencial". No inventar servicios, reseñas, estadísticas ni fechas.
 
 ## Brand Commitments
-Colores de la fachada (azul marino, rojo Arto, amarillo de seguridad). El logotipo oficial está pendiente: no imitarlo.
+Colores de la fachada (azul marino, rojo Arto, amarillo de seguridad). Logotipo oficial en `public/logo/`. Tono cercano y chileno, con humor ("Tu regalón pide aceite. Aquí lo regaloneamos.").

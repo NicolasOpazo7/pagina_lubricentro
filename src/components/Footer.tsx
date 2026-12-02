@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="border-t border-white/8 bg-navy-950 pb-32 pt-14 sm:pt-16 text-[0.875rem] text-white/60 sm:pb-12">
       <div className="container-x grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Logo />
+          <Logo className="h-16" />
           <p className="mt-4 max-w-xs">Lubricentro, repuestos y serviteca en San Clemente, Región del Maule.</p>
         </div>
 

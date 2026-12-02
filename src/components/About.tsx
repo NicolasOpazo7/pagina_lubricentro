@@ -7,6 +7,7 @@ const FACTS = [
   { k: 'Rubro', v: 'Lubricentro, repuestos y serviteca' },
   { k: 'Dirección', v: `${BUSINESS.street}, sobre la Ruta 115-CH` },
   { k: 'En el local', v: 'Mostrador, zona de servicio con elevadores y sala de espera' },
+  { k: 'Servicios', v: 'Cambio de aceite y filtros, alineación, balanceo, frenos y revisión de niveles' },
   { k: 'Marcas', v: BRANDS.join(', ') },
   { k: 'Acceso', v: 'Entrada y estacionamiento accesibles en silla de ruedas' },
 ]

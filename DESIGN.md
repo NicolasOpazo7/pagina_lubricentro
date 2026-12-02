@@ -3,6 +3,9 @@
 ## Idea
 La página está hecha con los materiales de la fachada real del local: el revestimiento metálico acanalado azul marino, el rojo del letrero y las líneas amarillas de seguridad pintadas en el piso. Debe sentirse como un local automotriz de San Clemente, no como una plantilla ni como una startup.
 
+## Logo
+Logotipo oficial en `public/logo/`: `arto-logo-light.webp` (letras blancas, fondos oscuros: header y footer) y `arto-logo.webp` (original, fondos claros). Favicon e ícono de inicio del celular generados desde el logo.
+
 ## Color (cada uno tiene una función)
 | Token | Valor | Uso |
 |---|---|---|
@@ -28,8 +31,8 @@ Una sola familia: **Archivo** variable (peso 100–900, ancho 62–125 %).
 - `.floor-line`: línea amarilla discontinua de piso.
 
 ## Composición por sección
-- **Hero**: panel acanalado con titular en cuatro líneas + foto protagonista; la placa "1994" con el estado abierto/cerrado en vivo hace de bisagra entre ambos.
-- **Servicios**: recorrido de 3 pasos unido por la línea de piso, foto del elevador y etiqueta interactiva de "próximo cambio".
+- **Hero**: la frase es la protagonista ("Tu regalón pide aceite. Aquí lo regaloneamos."), escalada con unidades de contenedor (`cqi`) para no cortarse a ningún ancho. La foto queda secundaria, con la placa "1994" y el estado abierto/cerrado en vivo.
+- **Servicios**: tablero azul marino agrupado (Mantención / Frenos / Neumáticos y dirección) con consulta por WhatsApp en cada servicio; recorrido de 3 pasos unido por la línea de piso; foto del elevador y etiqueta interactiva de "próximo cambio".
 - **Productos**: vitrina que cambia de foto al recorrer el listado de categorías.
 - **Nosotros**: titular editorial + ficha técnica del local.
 - **Galería**: mosaico asimétrico de 5 fotos con visor.

@@ -29,11 +29,13 @@ Investigación realizada el 2 de diciembre de 2026 a partir de fuentes públicas
 | Producto | Repuestos y accesorios, iluminación, herramientas en góndola | Fotos del interior |
 | Otro | Furgón con rotulado "ASISTENCIA 71 238 5850" (2017) | Foto |
 
+**Confirmados por el cliente (02-12-2026):** alineación, balanceo y cambio de pastillas de freno. También se agregaron cambio de filtros (aire, combustible, cabina) y revisión de niveles como servicios típicos de lubricentro: **confirmar con el dueño** que se ofrecen.
+
 **PENDIENTE de confirmar con el dueño:**
 - Si instalan o reparan neumáticos (en las fotos solo se ven en exhibición).
 - Si venden baterías y aditivos (no se ven con claridad en las fotos).
 - Si el servicio de "asistencia" en ruta sigue vigente y si el teléfono fijo 71 238 5850 sigue activo.
-- Revisión de frenos, alineación u otros trabajos mecánicos: **no hay evidencia**, así que no se incluyen.
+- Otros trabajos mecánicos no listados en la web.
 
 ## 4. Diferenciadores comerciales
 
@@ -52,7 +54,7 @@ Una oportunidad de mejora que sale de las reseñas: orientar mejor al cliente al
 - **Acento:** rojo intenso del logotipo "arto", que lleva la silueta de un auto sobre las letras, con "REPUESTOS" debajo.
 - **Detalles:** bolardos amarillos y líneas amarillas de seguridad en el piso, mucho vidrio y luz.
 - **Paleta para la web:** azul marino `#0B1424`, rojo Arto `#E3242B`, blanco y gris acero. El amarillo de seguridad `#F5C518` queda solo para detalles mínimos.
-- **Logotipo:** **PENDIENTE.** No hay un archivo vectorial público. La web usa por ahora un logotipo tipográfico provisional que no imita el original. Cuando el dueño entregue el logo oficial, se reemplaza en `public/logo.svg`.
+- **Logotipo:** entregado por el cliente (02-12-2026): silueta de auto en rojo sobre "arto" (a y o en rojo, r y t en negro) y "LUBRICENTRO" debajo. Está en `public/logo/` en dos versiones: original y con letras blancas para fondos oscuros. Si existe un archivo vectorial (SVG/AI), conviene reemplazarlo.
 
 ## 6. Contacto verificado (Google Maps)
 

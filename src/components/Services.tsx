@@ -4,13 +4,42 @@ import { STOCK, WA_MESSAGES, unsplash, waLink } from '../data/site'
 import { Reveal, StockTag, WhatsAppIcon } from './ui'
 
 /**
- * Solo servicios confirmados en fuentes públicas (ver DIAGNOSTICO.md):
- * cambio de aceite en zona de servicio con elevadores, venta de repuestos y sala de espera.
- * La secuencia tiene sentido: es el recorrido real del cliente dentro del local.
+ * Servicios del local. Aceite, filtros y sala de espera aparecen en fuentes públicas;
+ * alineación, balanceo y frenos los confirmó el cliente (02-12-2026). Ver DIAGNOSTICO.md.
  */
+type Service = { name: string; text: string; ask: string }
+type Group = { title: string; services: Service[] }
+
+const GROUPS: Group[] = [
+  {
+    title: 'Mantención',
+    services: [
+      { name: 'Cambio de aceite y filtro', text: 'Con el lubricante que elijas en el mostrador.', ask: 'un cambio de aceite y filtro' },
+      { name: 'Cambio de filtros', text: 'Aire, combustible y cabina: que respire tranquilo.', ask: 'cambio de filtros' },
+      { name: 'Revisión de niveles', text: 'Refrigerante, frenos y dirección, a la medida.', ask: 'una revisión de niveles' },
+    ],
+  },
+  {
+    title: 'Frenos',
+    services: [
+      { name: 'Cambio de pastillas', text: 'Para que frene cuando tú quieras, no cuando él quiera.', ask: 'cambio de pastillas de freno' },
+    ],
+  },
+  {
+    title: 'Neumáticos y dirección',
+    services: [
+      { name: 'Alineación', text: 'Si el auto se tira para un lado, aquí lo enderezamos.', ask: 'alineación' },
+      { name: 'Balanceo', text: 'Chao vibraciones en el volante.', ask: 'balanceo' },
+    ],
+  },
+]
+
+const serviceMsg = (ask: string) => `Hola, quisiera consultar por ${ask}. Mi vehículo es: `
+
+/** La secuencia es el recorrido real del cliente dentro del local. */
 const STEPS = [
-  { n: '1', title: 'Eliges en el mostrador', text: 'Te asesoramos con el lubricante y el filtro para tu vehículo.' },
-  { n: '2', title: 'Lo cambiamos en el elevador', text: 'Hacemos el cambio en nuestra zona de servicio, en el mismo local.' },
+  { n: '1', title: 'Nos cuentas qué necesita', text: 'En el mostrador te asesoramos con el aceite, los filtros o el repuesto.' },
+  { n: '2', title: 'Lo atendemos en el elevador', text: 'Hacemos el trabajo en nuestra zona de servicio, en el mismo local.' },
   { n: '3', title: 'Esperas cómodo', text: 'Mientras tanto, te quedas en la sala de espera.' },
 ]
 
@@ -104,11 +133,47 @@ export function Services() {
       <div className="container-x">
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <h2 className="display text-[2.75rem] sm:text-[3.75rem] lg:col-span-8 lg:text-[4.75rem]">
-            Del mostrador al elevador, sin salir del local.
+            Todo lo que tu regalón necesita.
           </h2>
           <p className="max-w-sm text-[1.0625rem] leading-relaxed text-ink-soft lg:col-span-4 lg:justify-self-end lg:pb-2">
-            Compra lo que tu vehículo necesita y resuélvelo en el mismo lugar. Así funciona un cambio de aceite en Arto.
+            Mantención, frenos y neumáticos en un mismo lugar. Toca un servicio y te respondemos por WhatsApp.
           </p>
+        </Reveal>
+
+        {/* Tablero de servicios: como el letrero del taller, agrupado por tipo de trabajo */}
+        <Reveal className="ribbed mt-10 bg-navy-900 text-white md:mt-14">
+          <div className="grid lg:grid-cols-3">
+            {GROUPS.map((g, gi) => (
+              <div
+                key={g.title}
+                className={`px-5 pb-3 pt-6 sm:px-8 lg:pb-6 lg:pt-8 ${gi > 0 ? 'border-t border-white/10 lg:border-l lg:border-t-0' : ''}`}
+              >
+                <h3 className="label flex items-center gap-2.5 text-safety">
+                  <span aria-hidden="true" className="h-[3px] w-5 bg-safety" />
+                  {g.title}
+                </h3>
+                <ul className="mt-2">
+                  {g.services.map((sv, si) => (
+                    <li key={sv.name} className={si > 0 ? 'border-t border-white/10' : ''}>
+                      <a
+                        href={waLink(serviceMsg(sv.ask))}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Consultar por ${sv.name} por WhatsApp`}
+                        className="group -mx-3 flex items-center justify-between gap-4 px-3 py-4 transition-colors hover:bg-white/[0.04] active:bg-white/[0.07]"
+                      >
+                        <span className="min-w-0">
+                          <span className="display block text-[1.75rem] uppercase sm:text-[2rem]">{sv.name}</span>
+                          <span className="mt-1 block text-[0.9375rem] leading-snug text-white/65">{sv.text}</span>
+                        </span>
+                        <ArrowUpRight className="h-5 w-5 shrink-0 text-white/50 transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-arto" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </Reveal>
 
         {/* Recorrido: la línea amarilla es la marca de piso que guía al cliente */}

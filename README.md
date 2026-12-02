@@ -21,7 +21,7 @@ npm run build    # genera /dist para publicar en cualquier hosting estático
 | Qué | Archivo |
 |---|---|
 | Teléfono, dirección, horario, calificación, mensajes de WhatsApp | `src/data/site.ts` |
-| Servicios, recorrido y etiqueta de próximo cambio | `src/components/Services.tsx` |
+| Servicios (tablero `GROUPS`), recorrido y etiqueta de próximo cambio | `src/components/Services.tsx` |
 | Fotos de stock (una por uso) | `STOCK` en `src/data/site.ts` |
 | Categorías de productos | `src/components/Products.tsx` |
 | Reseñas (solo reales, verificadas en Google) | `src/components/Reviews.tsx` |
@@ -40,7 +40,7 @@ Recomendación: JPG de unos 1600 px de ancho y menos de 300 KB cada uno.
 
 ## Pendientes
 
-- Logotipo oficial: reemplazar el componente `Logo` en `src/components/ui.tsx`.
+- Logotipo: si el dueño tiene el archivo vectorial (SVG), reemplazar `public/logo/*.webp`.
 - Dominio definitivo: agregar `canonical` y `og:url` en `index.html`.
 - Redes sociales oficiales: no se encontró ninguna. Si existen, agregarlas al footer.
-- Confirmar con el dueño los servicios dudosos (baterías, instalación de neumáticos, asistencia en ruta). El detalle está en `DIAGNOSTICO.md`.
+- Confirmar con el dueño cambio de filtros y revisión de niveles, y los servicios dudosos (baterías, instalación de neumáticos, asistencia en ruta). El detalle está en `DIAGNOSTICO.md`.

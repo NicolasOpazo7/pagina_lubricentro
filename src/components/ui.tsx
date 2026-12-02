@@ -1,28 +1,21 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 
 /**
- * Logotipo tipográfico PROVISIONAL.
- * No reproduce el logo oficial (rojo con silueta de auto) porque no hay un archivo
- * vectorial público. Cuando el negocio lo entregue, reemplazar por <img src="/logo.svg">.
+ * Logotipo oficial de Arto Lubricentro (public/logo).
+ * - arto-logo-light.webp: letras blancas, para fondos oscuros.
+ * - arto-logo.webp: colores originales, para fondos claros.
  */
-export function Logo({ light = true, className = '' }: { light?: boolean; className?: string }) {
+export function Logo({ light = true, className = 'h-11 md:h-12' }: { light?: boolean; className?: string }) {
   return (
-    <span className={`flex items-center gap-3 ${className}`}>
-      <span className={`display text-[2rem] uppercase leading-none ${light ? 'text-white' : 'text-navy-900'}`}>
-        Arto<span className="text-arto">.</span>
-      </span>
-      <span
-        className={`label border-l pl-3 !text-[0.5625rem] leading-[1.35] ${
-          light ? 'border-white/25 text-white/70' : 'border-navy-900/20 text-ink-soft'
-        }`}
-      >
-        Lubricentro
-        <span className="hidden sm:inline">
-          <br />
-          Repuestos & Serviteca
-        </span>
-      </span>
-    </span>
+    <img
+      src={`${import.meta.env.BASE_URL}logo/${light ? 'arto-logo-light' : 'arto-logo'}.webp`}
+      alt="Arto Lubricentro"
+      width={440}
+      height={243}
+      decoding="async"
+      className={`block w-auto select-none ${className}`}
+      draggable={false}
+    />
   )
 }
 
