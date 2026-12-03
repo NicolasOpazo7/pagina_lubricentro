@@ -239,19 +239,95 @@
   transform: scaleY(1);
 }
 
-/* Cambio del número en la etiqueta de próximo cambio */
-@keyframes tick {
-  from {
-    opacity: 0;
-    transform: translateY(40%);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+/* ---------- Simulador de carretera (ilustración en bucle) ---------- */
+/* Cabezal + rueda: suben y bajan como si el auto pasara por baches */
+@keyframes sim-bump {
+  0%, 100% { transform: translateY(0); }
+  8% { transform: translateY(-12px); }
+  16% { transform: translateY(1px); }
+  24% { transform: translateY(0); }
+  32% { transform: translateY(-5px); }
+  38% { transform: translateY(0); }
+  52% { transform: translateY(-16px); }
+  60% { transform: translateY(2px); }
+  68% { transform: translateY(0); }
+  80% { transform: translateY(-7px); }
+  88% { transform: translateY(0); }
 }
-.tick {
-  animation: tick 380ms var(--ease-out-expo) both;
+/* El amortiguador se comprime en sincronía (largo base 62px) */
+@keyframes sim-spring {
+  0%, 100% { transform: scaleY(1); }
+  8% { transform: scaleY(0.806); }
+  16% { transform: scaleY(1.016); }
+  24% { transform: scaleY(1); }
+  32% { transform: scaleY(0.919); }
+  38% { transform: scaleY(1); }
+  52% { transform: scaleY(0.742); }
+  60% { transform: scaleY(1.032); }
+  68% { transform: scaleY(1); }
+  80% { transform: scaleY(0.887); }
+  88% { transform: scaleY(1); }
+}
+@keyframes sim-rattle {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-1.5px); }
+  75% { transform: translateY(1px); }
+}
+@keyframes sim-noise {
+  0%, 100% { opacity: 0; transform: translateX(-4px); }
+  10%, 20% { opacity: 1; transform: none; }
+  45% { opacity: 0; }
+  52%, 62% { opacity: 1; transform: none; }
+  85% { opacity: 0; }
+}
+@keyframes sim-wave {
+  to { transform: translateX(-148px); }
+}
+@keyframes sim-blink {
+  50% { opacity: 0.2; }
+}
+@keyframes sim-ping {
+  75%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+.sim-front,
+.sim-rear,
+.sim-front-spring,
+.sim-rear-spring,
+.sim-body,
+.sim-noise {
+  transform-box: fill-box;
+  will-change: transform;
+}
+.sim-front,
+.sim-rear {
+  animation: sim-bump 2.6s ease-in-out infinite;
+}
+.sim-front-spring,
+.sim-rear-spring {
+  transform-origin: top;
+  animation: sim-spring 2.6s ease-in-out infinite;
+}
+/* El eje trasero pasa por el mismo bache un instante después */
+.sim-rear,
+.sim-rear-spring {
+  animation-delay: -1.95s;
+}
+.sim-body {
+  animation: sim-rattle 0.32s linear infinite;
+}
+.sim-noise {
+  animation: sim-noise 2.6s ease-out infinite;
+}
+.sim-wave {
+  animation: sim-wave 2.6s linear infinite;
+}
+.sim-rec,
+.sim-screen {
+  animation: sim-blink 1.2s steps(1) infinite;
+}
+.sim-ping {
+  animation: sim-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -266,8 +342,7 @@
   }
   .hero-photo,
   .hero-line > span,
-  .hero-fade,
-  .tick {
+  .hero-fade {
     animation: none !important;
   }
   .lane-line,

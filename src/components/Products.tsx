@@ -1,19 +1,55 @@
 import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { STOCK, WA_MESSAGES, unsplash, waLink } from '../data/site'
-import { Reveal, StockTag, WhatsAppIcon } from './ui'
+import { STOCK, unsplash, waLink } from '../data/site'
+import { Reveal, StockTag } from './ui'
 
-type Category = { title: string; text: string; img: string; alt: string; query: string; brands?: string }
+type Category = {
+  title: string
+  text: string
+  img: string
+  alt: string
+  query: string
+  brands?: string
+  /** Foto real del local en public/fotos (sin extensión) y su encuadre */
+  real?: string
+  pos?: string
+}
 
-/** Categorías observadas en fotografías públicas del local. */
+const BASE = import.meta.env.BASE_URL
+/** Foto real del local si la categoría tiene una; si no, la imagen de stock recortada */
+const pic = (c: Category, w: number, h: number) =>
+  c.real ? `${BASE}fotos/${c.real}${w <= 800 ? '-800' : ''}.jpg` : unsplash(c.img, w, h)
+
+/** Categorías del mostrador: lista del cliente y lo observado en fotos públicas del local. */
 const CATEGORIES: Category[] = [
   {
-    title: 'Aceites y lubricantes',
+    title: 'Neumáticos',
     text: 'Para auto, camioneta y vehículos de trabajo.',
+    img: STOCK.tires,
+    alt: 'Imagen referencial: neumático con llanta de aleación',
+    query: 'neumáticos',
+  },
+  {
+    title: 'Aceites y lubricantes',
+    text: 'Aceites de motor para cada tipo de vehículo.',
     brands: 'Liqui Moly · Mobil · Total · Valvoline',
     img: STOCK.oils,
     alt: 'Imagen referencial: góndola con aceites de motor',
     query: 'aceite de motor',
+  },
+  {
+    title: 'Aceites hidráulicos',
+    text: 'Para maquinaria y sistemas hidráulicos.',
+    img: STOCK.hydraulic,
+    alt: 'Imagen referencial: mangueras hidráulicas en maquinaria',
+    query: 'aceite hidráulico',
+  },
+  {
+    title: 'Repuestos multimarca',
+    text: 'Piezas para distintas marcas y modelos.',
+    img: STOCK.parts,
+    alt: 'Imagen referencial: focos y micas para vehículos',
+    query: 'un repuesto',
   },
   {
     title: 'Filtros',
@@ -30,31 +66,9 @@ const CATEGORIES: Category[] = [
     alt: 'Imagen referencial: detalle de un motor',
     query: 'refrigerante',
   },
-  {
-    title: 'Neumáticos',
-    text: 'En exhibición en el local.',
-    img: STOCK.tires,
-    alt: 'Imagen referencial: neumático con llanta de aleación',
-    query: 'neumáticos',
-  },
-  {
-    title: 'Repuestos y accesorios',
-    text: 'Piezas de mantención, iluminación y accesorios.',
-    img: STOCK.parts,
-    alt: 'Imagen referencial: focos y micas para vehículos',
-    query: 'un repuesto',
-  },
-  {
-    title: 'Herramientas',
-    text: 'Para el auto y el taller.',
-    img: STOCK.tools,
-    alt: 'Imagen referencial: cajón con herramientas',
-    query: 'herramientas',
-  },
 ]
 
-const productMsg = (q: string) =>
-  `Hola, quisiera consultar por disponibilidad de ${q}.${q === 'herramientas' ? '' : ' Mi vehículo es: '}`
+const productMsg = (q: string) => `Hola, quisiera consultar por disponibilidad de ${q}. Mi vehículo es: `
 
 export function Products() {
   const [active, setActive] = useState(0)
@@ -65,21 +79,8 @@ export function Products() {
       <div className="container-x">
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <h2 className="display text-[2.75rem] sm:text-[3.75rem] lg:col-span-7 lg:text-[4.75rem]">
-            Las marcas que conoces, en un solo mostrador.
+            Las marcas que conoces, en un solo lugar.
           </h2>
-          <div className="lg:col-span-4 lg:col-start-9 lg:pb-2">
-            <p className="text-[1.0625rem] leading-relaxed text-white/70">
-              No vendemos en línea: escríbenos y te confirmamos disponibilidad y precio.
-            </p>
-            <a
-              href={waLink(WA_MESSAGES.product)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-line-light mt-5 max-sm:w-full"
-            >
-              <WhatsAppIcon className="h-4 w-4" /> Consultar disponibilidad
-            </a>
-          </div>
         </Reveal>
 
         <div className="mt-10 grid gap-10 md:mt-20 lg:grid-cols-12 lg:gap-12">
@@ -90,21 +91,23 @@ export function Products() {
                 {CATEGORIES.map((c, i) => (
                   <img
                     key={c.title}
-                    src={unsplash(c.img, 900, 1125)}
-                    srcSet={`${unsplash(c.img, 600, 750)} 600w, ${unsplash(c.img, 900, 1125)} 900w, ${unsplash(c.img, 1200, 1500)} 1200w`}
+                    src={pic(c, 1200, 1500)}
+                    srcSet={c.real ? undefined : `${unsplash(c.img, 600, 750)} 600w, ${unsplash(c.img, 900, 1125)} 900w, ${unsplash(c.img, 1200, 1500)} 1200w`}
                     sizes="(min-width:1024px) 42vw, 100vw"
                     alt={i === active ? c.alt : ''}
                     aria-hidden={i === active ? undefined : true}
                     loading="lazy"
                     decoding="async"
-                    className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)] ${
+                    className={`absolute inset-0 h-full w-full object-cover ${c.pos ?? ''} transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)] ${
                       i === active ? 'scale-100 opacity-100' : 'scale-[1.04] opacity-0'
                     }`}
                   />
                 ))}
-                <span className="label absolute left-3 top-3 bg-navy-950/70 px-2 py-1 !text-[0.5625rem] text-white/85 backdrop-blur-sm">
-                  Imagen referencial
-                </span>
+                {!current.real && (
+                  <span className="label absolute left-3 top-3 bg-navy-950/70 px-2 py-1 !text-[0.5625rem] text-white/85 backdrop-blur-sm">
+                    Imagen referencial
+                  </span>
+                )}
               </div>
               <div className="mt-5 flex items-start justify-between gap-6" aria-live="polite">
                 <div>
@@ -138,25 +141,25 @@ export function Products() {
                     {i === 0 ? (
                       <span className="relative col-span-2 mb-4 block aspect-[16/10] overflow-hidden bg-navy-950 lg:hidden">
                         <img
-                          src={unsplash(c.img, 800, 500)}
-                          srcSet={`${unsplash(c.img, 600, 375)} 600w, ${unsplash(c.img, 1000, 625)} 1000w`}
+                          src={pic(c, 1000, 625)}
+                          srcSet={c.real ? undefined : `${unsplash(c.img, 600, 375)} 600w, ${unsplash(c.img, 1000, 625)} 1000w`}
                           sizes="100vw"
                           alt=""
                           loading="lazy"
                           decoding="async"
-                          className="h-full w-full object-cover"
+                          className={`h-full w-full object-cover ${c.pos ?? ''}`}
                         />
-                        <StockTag className="left-2 top-2" />
+                        {!c.real && <StockTag className="left-2 top-2" />}
                       </span>
                     ) : (
                       <span className="block aspect-square overflow-hidden bg-navy-950 lg:hidden">
                         <img
-                          src={unsplash(c.img, 160, 160)}
-                          srcSet={`${unsplash(c.img, 160, 160)} 1x, ${unsplash(c.img, 240, 240)} 2x`}
+                          src={pic(c, 240, 240)}
+                          srcSet={c.real ? undefined : `${unsplash(c.img, 160, 160)} 1x, ${unsplash(c.img, 240, 240)} 2x`}
                           alt=""
                           loading="lazy"
                           decoding="async"
-                          className="h-full w-full object-cover"
+                          className={`h-full w-full object-cover ${c.pos ?? ''}`}
                         />
                       </span>
                     )}
@@ -184,9 +187,6 @@ export function Products() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-[0.8125rem] text-white/45">
-              Marcas observadas en el local; imágenes referenciales. Consulta por otras marcas o productos específicos.
-            </p>
           </Reveal>
         </div>
       </div>

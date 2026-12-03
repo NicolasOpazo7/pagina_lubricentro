@@ -6,16 +6,15 @@ import { Photo } from './Photo'
 import { Reveal } from './ui'
 
 /**
- * Para usar las fotos reales, guárdalas en public/fotos/ con estos nombres.
- * Mientras no existan, se muestra una imagen referencial con su etiqueta.
- * (fachada.jpg se usa en "Nosotros", por eso no se repite aquí.)
+ * Fotos reales publicadas por el local en su Instagram (agosto de 2020), en public/fotos/.
+ * Cada una tiene una versión -800.jpg para las miniaturas. Si un archivo faltara,
+ * se muestra una imagen de stock rotulada como referencial.
  */
 const ITEMS = [
-  { real: '/fotos/zona-servicio.jpg', stock: 'photo-1615906655593-ad0386982a0f', caption: 'Zona de servicio', area: 'lg:col-[1/8] lg:row-[1/3]' },
-  { real: '/fotos/aceites.jpg', stock: 'photo-1595134149211-338247f2c84a', caption: 'Aceites y lubricantes', area: 'lg:col-[8/13] lg:row-[1/2]' },
-  { real: '/fotos/interior.jpg', stock: 'photo-1767341372150-b9521fec39a3', caption: 'Interior del local', area: 'lg:col-[8/13] lg:row-[2/3]' },
-  { real: '/fotos/neumaticos.jpg', stock: 'photo-1578844251758-2f71da64c96f', caption: 'Neumáticos', area: 'lg:col-[1/5] lg:row-[3/4]' },
-  { real: '/fotos/sala-espera.jpg', stock: 'photo-1632405862117-236585cfb757', caption: 'Sala de espera', area: 'lg:col-[5/13] lg:row-[3/4]' },
+  { real: '/fotos/zona-servicio', stock: 'photo-1615906655593-ad0386982a0f', caption: 'Zona de servicio y alineación', pos: 'object-[50%_60%]', area: 'lg:col-[1/8] lg:row-[1/3]' },
+  { real: '/fotos/montaje-balanceo', stock: 'photo-1578844251758-2f71da64c96f', caption: 'Montaje y balanceo', pos: 'object-[45%_50%]', area: 'lg:col-[8/13] lg:row-[1/2]' },
+  { real: '/fotos/tienda-repuestos', stock: 'photo-1767341372150-b9521fec39a3', caption: 'Repuestos y accesorios', pos: 'object-[60%_50%]', area: 'lg:col-[8/13] lg:row-[2/3]' },
+  { real: '/fotos/serviteca', stock: 'photo-1595134149211-338247f2c84a', caption: 'Serviteca Arto, Av. Huamachuco', pos: 'object-[55%_55%]', area: 'lg:col-[1/13] lg:row-[3/4]' },
 ]
 
 export function Gallery() {
@@ -47,11 +46,6 @@ export function Gallery() {
       <div className="container-x">
         <Reveal className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
           <h2 className="display text-[2.75rem] sm:text-[3.75rem] lg:text-[4.75rem]">El local</h2>
-          {stock.size > 0 && (
-            <p className="max-w-sm text-[0.9375rem] leading-relaxed text-ink-soft md:text-right">
-              Estamos reuniendo fotos propias del local. Mientras tanto, mostramos imágenes referenciales.
-            </p>
-          )}
         </Reveal>
 
         {/* Teléfono: carrusel deslizable con la foto siguiente asomándose. Escritorio: mosaico. */}
@@ -65,13 +59,13 @@ export function Gallery() {
               aria-label={`Ampliar foto: ${caption(i)}`}
             >
               <Photo
-                real={item.real}
+                real={`${item.real}${i === 0 || i === 3 ? '' : '-800'}.jpg`}
                 fallback={unsplash(item.stock, i === 0 ? 1300 : 800)}
                 alt={item.caption}
                 onFallback={() => markStock(i)}
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
+                className={`absolute inset-0 h-full w-full object-cover ${item.pos} transition-transform duration-[900ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]`}
               />
               {!stock.has(i) && (
                 <span className="absolute bottom-0 left-0 bg-white px-3 py-2 text-[0.8125rem] font-semibold text-navy-900">
@@ -121,7 +115,7 @@ export function Gallery() {
           <figure className="relative max-h-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
             <Photo
               key={index}
-              real={ITEMS[index].real}
+              real={`${ITEMS[index].real}.jpg`}
               fallback={unsplash(ITEMS[index].stock, 1600)}
               alt={ITEMS[index].caption}
               className="max-h-[80vh] w-auto object-contain"

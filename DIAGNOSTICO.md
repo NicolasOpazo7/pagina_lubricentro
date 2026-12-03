@@ -29,7 +29,9 @@ Investigación realizada el 2 de diciembre de 2026 a partir de fuentes públicas
 | Producto | Repuestos y accesorios, iluminación, herramientas en góndola | Fotos del interior |
 | Otro | Furgón con rotulado "ASISTENCIA 71 238 5850" (2017) | Foto |
 
-**Confirmados por el cliente (02-12-2026):** alineación, balanceo y cambio de pastillas de freno. También se agregaron cambio de filtros (aire, combustible, cabina) y revisión de niveles como servicios típicos de lubricentro: **confirmar con el dueño** que se ofrecen.
+**Lista principal entregada por el cliente (03-12-2026):** venta de neumáticos, alineación, balanceo, repuestos multimarca, mecánica general, carga de aire acondicionado, lubricantes y aceites hidráulicos. Es la base de las secciones Servicios y Productos.
+
+**Confirmados antes por el cliente (02-12-2026):** alineación, balanceo y cambio de pastillas de freno. También se agregaron cambio de filtros (aire, combustible, cabina) y revisión de niveles como servicios típicos de lubricentro: **confirmar con el dueño** que se ofrecen.
 
 **PENDIENTE de confirmar con el dueño:**
 - Si instalan o reparan neumáticos (en las fotos solo se ven en exhibición).
@@ -72,7 +74,7 @@ Una oportunidad de mejora que sale de las reseñas: orientar mejor al cliente al
 - **Barra de confianza:** calificación de Google, marcas y horario de hoy (abierto o cerrado) calculado en vivo.
 - **Servicios:** solo los confirmados.
 - **Productos:** categorías con imagen y una franja de marcas que destaca a Liqui Moly.
-- **Nosotros y galería:** fotos reales del local cuando el dueño las entregue. Mientras tanto, imágenes referenciales con una etiqueta que lo indica.
+- **Portada, Nosotros y galería:** fotos reales del Instagram del local (agosto de 2020), entregadas por el cliente el 03-12-2026. Muestran la fachada antigua (Mobil); conviene sumar fotos de la fachada nueva de 2026.
 - **Opiniones:** solo reseñas reales y visibles públicamente, con enlace a Google.
 - **Ubicación:** mapa embebido, botón "Cómo llegar" y horario.
 - **WhatsApp:** botón flotante siempre visible, con mensajes distintos según el contexto.

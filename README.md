@@ -29,12 +29,14 @@ npm run build    # genera /dist para publicar en cualquier hosting estático
 
 ## Fotos reales del local
 
-Guarda las fotos en `public/fotos/` con estos nombres. Se usan automáticamente y desaparece la etiqueta "Imagen referencial":
+Las fotos reales están en `public/fotos/` (tomadas del Instagram del local, agosto de 2020, ampliadas 1,5× y con más nitidez). Cada una tiene una versión `-800.jpg` para pantallas chicas:
 
-- `fachada.jpg` → sección "Nosotros"
-- `zona-servicio.jpg`, `aceites.jpg`, `interior.jpg`, `neumaticos.jpg`, `sala-espera.jpg` → galería "El local"
+- `zona-servicio.jpg` → portada (hero) y galería
+- `serviteca.jpg` → galería
+- `montaje-balanceo.jpg` → galería
+- `tienda-repuestos.jpg` → galería
 
-Las fotos del hero, de Servicios y de Productos son de stock (Unsplash) y se cambian en `STOCK` (`src/data/site.ts`).
+Las categorías de Productos siguen con imágenes de stock (Unsplash) rotuladas "Imagen referencial"; se cambian en `STOCK` (`src/data/site.ts`) o agregando `real` a la categoría en `Products.tsx`.
 
 Recomendación: JPG de unos 1600 px de ancho y menos de 300 KB cada uno.
 

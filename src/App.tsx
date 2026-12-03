@@ -2,7 +2,6 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Services } from './components/Services'
 import { Products } from './components/Products'
-import { About } from './components/About'
 import { Gallery } from './components/Gallery'
 import { Reviews } from './components/Reviews'
 import { Location } from './components/Location'
@@ -24,7 +23,6 @@ export default function App() {
         <Hero />
         <Services />
         <Products />
-        <About />
         <Gallery />
         <Reviews />
         <Location />

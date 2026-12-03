@@ -1,4 +1,4 @@
-import { Navigation, Phone } from 'lucide-react'
+import { Accessibility, Armchair, Navigation, Phone } from 'lucide-react'
 import { BUSINESS, HOURS_TABLE, LINKS, WA_MESSAGES, waLink } from '../data/site'
 import { useOpenStatus } from '../data/hours'
 import { Reveal, WhatsAppIcon } from './ui'
@@ -18,6 +18,15 @@ export function Location() {
           <p className="mt-4 text-[1.0625rem] text-white/70">
             {BUSINESS.city}, {BUSINESS.region}. Sobre la Ruta 115-CH.
           </p>
+          {/* Comodidades verificadas en Google Maps y en reseñas */}
+          <ul className="mt-5 flex flex-col gap-2 text-[0.9375rem] text-white/80 sm:flex-row sm:gap-6">
+            <li className="flex items-center gap-2">
+              <Armchair className="h-4 w-4 text-safety" strokeWidth={2} aria-hidden="true" /> Sala de espera
+            </li>
+            <li className="flex items-center gap-2">
+              <Accessibility className="h-4 w-4 text-safety" strokeWidth={2} aria-hidden="true" /> Acceso y estacionamiento para silla de ruedas
+            </li>
+          </ul>
 
           <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row">
             <a href={LINKS.directions} target="_blank" rel="noopener noreferrer" className="btn-primary min-h-14 px-6 text-base">

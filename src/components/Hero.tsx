@@ -1,12 +1,12 @@
 import { ArrowDown, Star } from 'lucide-react'
-import { BUSINESS, BRANDS, LINKS, STOCK, WA_MESSAGES, unsplash, waLink } from '../data/site'
+import { BUSINESS, BRANDS, LINKS, WA_MESSAGES, waLink } from '../data/site'
 import { useOpenStatus } from '../data/hours'
-import { StockTag, WhatsAppIcon } from './ui'
+import { WhatsAppIcon } from './ui'
 
 /** Frase principal: en chileno, con humor y una promesa clara. */
 const LINES: { text: string; accent?: boolean }[] = [
   { text: 'Tu regalón' },
-  { text: 'pide aceite.' },
+  { text: 'pide un cambio.' },
   { text: 'Aquí lo', accent: true },
   { text: 'regaloneamos.', accent: true },
 ]
@@ -16,7 +16,7 @@ const highPriority = { fetchpriority: 'high' } as Record<string, string>
 
 export function Hero() {
   const status = useOpenStatus()
-  const img = STOCK.hero
+  const foto = `${import.meta.env.BASE_URL}fotos/zona-servicio`
 
   return (
     <>
@@ -24,7 +24,7 @@ export function Hero() {
         <div className="container-x grid gap-10 pb-12 pt-24 sm:pt-28 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-16 lg:pt-36">
           {/* Texto: la frase es la protagonista */}
           <div className="[container-type:inline-size] lg:col-span-8">
-            <h1 className="display text-[clamp(2.75rem,18cqi,6.5rem)] text-white lg:text-[clamp(4rem,15.5cqi,8.75rem)]">
+            <h1 className="display text-[clamp(2.75rem,17.5cqi,6.5rem)] text-white lg:text-[clamp(4rem,15.5cqi,8.75rem)]">
               <span className="sr-only">Lubricentro Arto en San Clemente: </span>
               {LINES.map((l, i) => (
                 <span key={l.text} className="hero-line">
@@ -39,14 +39,14 @@ export function Hero() {
               className="hero-fade mt-6 max-w-[34rem] text-base leading-relaxed text-white/75 sm:text-[1.125rem] lg:mt-8"
               style={{ animationDelay: '480ms' }}
             >
-              Cambio de aceite y filtro, alineación, balanceo y frenos en {BUSINESS.street}, {BUSINESS.city}. Tráelo o
-              escríbenos, y te lo dejamos listo.
+              Neumáticos, alineación y balanceo, mecánica general, aire acondicionado, lubricantes y repuestos multimarca en{' '}
+              {BUSINESS.street}, {BUSINESS.city}.
             </p>
 
             <div className="hero-fade mt-7 flex flex-wrap items-center gap-x-7 gap-y-1 lg:mt-9" style={{ animationDelay: '580ms' }}>
               <a
                 id="hero-cta"
-                href={waLink(WA_MESSAGES.oilChange)}
+                href={waLink(WA_MESSAGES.general)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary min-h-14 px-6 text-base max-sm:w-full"
@@ -79,14 +79,15 @@ export function Hero() {
           <figure className="relative lg:col-span-4 lg:mb-2">
             <div className="hero-photo relative aspect-[16/10] overflow-hidden bg-navy-800 sm:aspect-[16/9] lg:aspect-[4/5]">
               <img
-                src={unsplash(img, 900)}
-                srcSet={`${unsplash(img, 600)} 600w, ${unsplash(img, 900)} 900w, ${unsplash(img, 1300)} 1300w`}
+                src={`${foto}.jpg`}
+                srcSet={`${foto}-800.jpg 800w, ${foto}.jpg 1620w`}
                 sizes="(min-width:1024px) 30vw, 100vw"
-                alt="Imagen referencial: aceite de motor vertido durante un cambio de aceite"
+                width={1620}
+                height={1080}
+                alt="Zona de servicio de Lubricentro Arto con el elevador de alineación"
                 {...highPriority}
-                className="absolute inset-0 h-full w-full object-cover object-[30%_45%]"
+                className="absolute inset-0 h-full w-full object-cover object-[52%_60%]"
               />
-              <StockTag className="right-2 top-2" />
             </div>
 
             {/* Placa con el número del local: señalética, no adorno */}
@@ -114,7 +115,7 @@ export function Hero() {
       {/* Marcas observadas en el local: tipografía, sin logotipos inventados */}
       <section aria-label="Marcas disponibles" className="border-b border-concrete-dark bg-white">
         <div className="container-x flex flex-col gap-3 pb-6 pt-10 md:flex-row md:items-center md:gap-10 md:py-7">
-          <p className="label shrink-0 text-ink-soft">En el mostrador</p>
+          <p className="label shrink-0 text-ink-soft">Marcas</p>
           <ul className="flex flex-wrap items-baseline gap-x-6 gap-y-1 md:gap-x-10">
             {BRANDS.map((b, i) => (
               <li

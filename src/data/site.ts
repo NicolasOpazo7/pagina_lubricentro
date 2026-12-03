@@ -77,7 +77,6 @@ export const NAV = [
   { id: 'inicio', label: 'Inicio' },
   { id: 'servicios', label: 'Servicios' },
   { id: 'productos', label: 'Productos' },
-  { id: 'nosotros', label: 'Nosotros' },
   { id: 'ubicacion', label: 'Ubicación' },
 ] as const
 
@@ -95,11 +94,10 @@ export const unsplash = (id: string, w = 900, hgt?: number) =>
 export const STOCK = {
   hero: 'photo-1487754180451-c456f719a1fc', // aceite vertido en el motor
   lift: 'photo-1723099971299-3789db53604c', // auto sobre elevador
-  about: 'photo-1727893304219-063d142ce6f3', // auto con el capó abierto en taller
   oils: 'photo-1590227763209-821c686b932f', // góndola de aceites
   filters: 'photo-1795575634736-2e9e638102d7', // instalación de filtro
   fluids: 'photo-1486262715619-67b85e0b08d3', // detalle de motor
   tires: 'photo-1760836395760-9831facb4754', // neumático con llanta
   parts: 'photo-1777213003360-0419fd2fbfdf', // focos y micas en cajas
-  tools: 'photo-1530124566582-a618bc2615dc', // cajón de herramientas
+  hydraulic: 'photo-1716972898936-dea6ba3162ab', // mangueras hidráulicas en maquinaria
 } as const
